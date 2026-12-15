@@ -94,6 +94,27 @@ class AccountTest extends TestCase
             ->count());
     }
 
+    public function test_opomnik_se_zakljuci_le_enkrat_in_ne_podre_strani(): void
+    {
+        $user = User::factory()->create();
+        $plant = Plant::where('slug', 'ficus-elastica')->firstOrFail();
+
+        $this->actingAs($user)->post('/vrt', [
+            'plant_id' => $plant->id,
+            'nickname' => 'Fikus',
+            'location' => 'notranjost',
+        ]);
+
+        $gardenPlant = $user->gardenPlants()->firstOrFail();
+        $reminder = Reminder::where('garden_plant_id', $gardenPlant->id)->whereNull('completed_on')->firstOrFail();
+
+        $this->actingAs($user)->post("/vrt/{$gardenPlant->id}/opomnik/{$reminder->id}")->assertRedirect();
+        $this->actingAs($user)->post("/vrt/{$gardenPlant->id}/opomnik/{$reminder->id}")->assertNotFound();
+
+        $this->actingAs($user)->get('/vrt')->assertOk();
+        $this->assertSame(1, $user->diaryEntries()->where('note', 'Opravljeno prek opomnika.')->count());
+    }
+
     public function test_tuja_rastlina_ni_dostopna(): void
     {
         $lastnik = User::factory()->create();

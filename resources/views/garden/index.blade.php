@@ -25,9 +25,9 @@
                             </span>
                             <span class="text-[14px] italic text-ink-soft">{{ $gardenPlant->plant?->name_lat }}</span>
                             <span class="text-[13px] text-ink-soft">{{ $gardenPlant->location }}</span>
-                            <span class="ml-auto text-[13px] tnum {{ $next && $next->due_on->isPast() ? 'text-oxblood' : 'text-ink-soft' }}">
+                            <span class="ml-auto text-[13px] tnum {{ $next && $next->due_on->lt(today()) ? 'text-oxblood' : 'text-ink-soft' }}">
                                 @if ($next)
-                                    {{ $next->due_on->isPast() ? 'zamuja' : 'opomnik' }}:
+                                    {{ $next->due_on->lt(today()) ? 'zamuja' : 'opomnik' }}:
                                     {{ \App\Support\CareSchedule::label($next->action) }}, {{ $next->due_on->format('j. n. Y') }}
                                 @else
                                     brez opomnika
@@ -73,11 +73,17 @@
                         <option value="balkon">balkon</option>
                         <option value="vrt">vrt</option>
                     </select>
+                    @error('location')
+                        <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
                     <label for="acquired_on" class="block text-[13px] text-ink-soft">Od kdaj jo imaš</label>
                     <input id="acquired_on" name="acquired_on" type="date" value="{{ old('acquired_on') }}"
                            class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">
+                    @error('acquired_on')
+                        <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 

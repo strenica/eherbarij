@@ -36,9 +36,9 @@
                         @foreach ($open as $reminder)
                             <li class="flex flex-wrap items-baseline gap-x-4 gap-y-2 py-3">
                                 <span class="text-[15px] text-ink">{{ \App\Support\CareSchedule::label($reminder->action) }}</span>
-                                <span class="text-[14px] tnum {{ $reminder->due_on->isPast() ? 'text-oxblood' : 'text-ink-soft' }}">
+                                <span class="text-[14px] tnum {{ $reminder->due_on->lt(today()) ? 'text-oxblood' : 'text-ink-soft' }}">
                                     {{ $reminder->due_on->format('j. n. Y') }}
-                                    @if ($reminder->due_on->isPast()) (zamuja) @endif
+                                    @if ($reminder->due_on->lt(today())) (zamuja) @endif
                                 </span>
                                 <form method="post" action="{{ route('garden.reminders.complete', [$gardenPlant, $reminder->id]) }}" class="ml-auto">
                                     @csrf
@@ -65,11 +65,17 @@
                                     <option value="{{ $action }}">{{ \App\Support\CareSchedule::label($action) }}</option>
                                 @endforeach
                             </select>
+                            @error('action')
+                                <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                            @enderror
                         </div>
                         <div>
                             <label for="happened_on" class="block text-[13px] text-ink-soft">Kdaj</label>
                             <input id="happened_on" name="happened_on" type="date" value="{{ old('happened_on', today()->toDateString()) }}" required
                                    class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">
+                            @error('happened_on')
+                                <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
 
@@ -77,6 +83,9 @@
                         <label for="note" class="block text-[13px] text-ink-soft">Opomba (neobvezno)</label>
                         <textarea id="note" name="note" rows="2"
                                   class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">{{ old('note') }}</textarea>
+                        @error('note')
+                            <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>

@@ -53,7 +53,7 @@ class User extends Authenticatable
 
     public function isModerator(): bool
     {
-        return $this->role->canModerate();
+        return $this->role?->canModerate() ?? false;
     }
 
     public function isAdmin(): bool

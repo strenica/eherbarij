@@ -29,6 +29,8 @@ class ModerationController extends Controller
 
     public function approve(Request $request, Contribution $contribution): RedirectResponse
     {
+        $this->ensureReviewable($request, $contribution);
+
         $contribution->update([
             'status' => ContributionStatus::Objavljeno,
             'reviewed_by' => $request->user()->id,
@@ -41,6 +43,8 @@ class ModerationController extends Controller
 
     public function reject(Request $request, Contribution $contribution): RedirectResponse
     {
+        $this->ensureReviewable($request, $contribution);
+
         $data = $request->validate([
             'reason' => ['required', 'string', 'min:3', 'max:1000'],
         ], [
@@ -55,5 +59,14 @@ class ModerationController extends Controller
         ]);
 
         return redirect()->route('moderation.index')->with('status', 'Prispevek je zavrnjen z obrazložitvijo.');
+    }
+
+    /**
+     * Pregleduje se lahko le prispevek, ki je v pregledu, in nikoli lasten.
+     */
+    private function ensureReviewable(Request $request, Contribution $contribution): void
+    {
+        abort_unless($contribution->status === ContributionStatus::Vpregledu, 403);
+        abort_if($contribution->user_id === $request->user()->id, 403);
     }
 }

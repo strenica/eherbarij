@@ -84,6 +84,12 @@ class HandbookTest extends TestCase
         $this->get('/rastlina/tulipa')->assertNotFound();
     }
 
+    public function test_seznam_parametrov_ne_podre_strani(): void
+    {
+        $this->get('/?q[]=monstera&light[]=sonce')->assertOk();
+        $this->getJson('/api/rastline?q[]=monstera')->assertOk();
+    }
+
     public function test_api_vrne_seznam_v_json(): void
     {
         $this->getJson('/api/rastline?light=sonce')

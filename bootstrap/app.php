@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\SecureRequests;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Za Caddyjem ali drugim posrednikom, ki posreduje X-Forwarded-*.
         $middleware->trustProxies(at: '*');
         $middleware->alias(['role' => EnsureRole::class]);
+        $middleware->web(append: [SecureRequests::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

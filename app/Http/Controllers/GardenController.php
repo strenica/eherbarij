@@ -34,7 +34,7 @@ class GardenController extends Controller
             'plant_id' => ['nullable', 'exists:plants,id'],
             'nickname' => ['required', 'string', 'max:120'],
             'location' => ['required', 'in:notranjost,balkon,vrt'],
-            'acquired_on' => ['nullable', 'date'],
+            'acquired_on' => ['nullable', 'date', 'before_or_equal:today'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -87,7 +87,7 @@ class GardenController extends Controller
     {
         abort_unless($gardenPlant->user_id === $request->user()->id, 403);
 
-        $entry = $gardenPlant->reminders()->whereKey($reminder)->firstOrFail();
+        $entry = $gardenPlant->reminders()->whereKey($reminder)->whereNull('completed_on')->firstOrFail();
         $entry->update(['completed_on' => today()]);
 
         $gardenPlant->diaryEntries()->create([

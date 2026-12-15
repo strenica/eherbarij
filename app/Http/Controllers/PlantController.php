@@ -13,14 +13,7 @@ class PlantController extends Controller
 {
     public function index(Request $request): View
     {
-        $filters = [
-            'q' => trim((string) $request->input('q', '')),
-            'light' => Light::tryFrom((string) $request->input('light'))?->value,
-            'water' => Water::tryFrom((string) $request->input('water'))?->value,
-            'difficulty' => Difficulty::tryFrom((string) $request->input('difficulty'))?->value,
-            'type' => $this->type($request),
-            'indoor' => $request->boolean('indoor'),
-        ];
+        $filters = $this->filters($request);
 
         $plants = Plant::query()
             ->published()
@@ -53,14 +46,7 @@ class PlantController extends Controller
      */
     public function api(Request $request)
     {
-        $filters = [
-            'q' => trim((string) $request->input('q', '')),
-            'light' => Light::tryFrom((string) $request->input('light'))?->value,
-            'water' => Water::tryFrom((string) $request->input('water'))?->value,
-            'difficulty' => Difficulty::tryFrom((string) $request->input('difficulty'))?->value,
-            'type' => $this->type($request),
-            'indoor' => $request->boolean('indoor'),
-        ];
+        $filters = $this->filters($request);
 
         $plants = Plant::query()
             ->published()
@@ -83,9 +69,33 @@ class PlantController extends Controller
         return response()->json(['count' => $plants->count(), 'data' => $plants]);
     }
 
+    /**
+     * Iz zahteve pobere le nize; sezname (q[]=…) ignorira, namesto da bi strežnik padel.
+     *
+     * @return array<string, mixed>
+     */
+    private function filters(Request $request): array
+    {
+        return [
+            'q' => $this->text($request, 'q') ?? '',
+            'light' => Light::tryFrom($this->text($request, 'light') ?? '')?->value,
+            'water' => Water::tryFrom($this->text($request, 'water') ?? '')?->value,
+            'difficulty' => Difficulty::tryFrom($this->text($request, 'difficulty') ?? '')?->value,
+            'type' => $this->type($request),
+            'indoor' => $request->boolean('indoor'),
+        ];
+    }
+
+    private function text(Request $request, string $key): ?string
+    {
+        $value = $request->input($key);
+
+        return is_string($value) ? trim($value) : null;
+    }
+
     private function type(Request $request): ?string
     {
-        $type = (string) $request->input('type');
+        $type = $this->text($request, 'type');
 
         return in_array($type, ['sobna', 'zelišče', 'vrtnina', 'grm', 'čebulnica'], true) ? $type : null;
     }

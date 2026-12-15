@@ -38,7 +38,11 @@
                                 <div class="min-w-[16rem] flex-1">
                                     <label for="reason-{{ $contribution->id }}" class="block text-[13px] text-ink-soft">Obrazložitev zavrnitve</label>
                                     <input id="reason-{{ $contribution->id }}" name="reason" type="text" required
-                                           class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">
+                                           class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0"
+                                           value="{{ old('reason') }}">
+                                    @error('reason')
+                                        <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
+                                    @enderror
                                 </div>
                                 <button type="submit" class="border border-oxblood px-4 py-2 text-[14px] text-oxblood transition hover:bg-oxblood hover:text-paper">
                                     Zavrni
