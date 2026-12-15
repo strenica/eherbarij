@@ -24,7 +24,7 @@
             </a>
 
             <nav aria-label="Glavna navigacija" class="text-[15px]">
-                <ul class="flex items-baseline gap-6">
+                <ul class="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[15px]">
                     <li>
                         <a href="{{ route('home') }}"
                            @if (request()->routeIs('home', 'plants.*')) aria-current="page" @endif
@@ -32,18 +32,77 @@
                             Priročnik
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ route('home') }}#filter"
-                           class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
-                            Iskanje
-                        </a>
-                    </li>
+
+                    @auth
+                        <li>
+                            <a href="{{ route('garden.index') }}"
+                               @if (request()->routeIs('garden.*')) aria-current="page" @endif
+                               class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                Moj vrt
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('contributions.index') }}"
+                               @if (request()->routeIs('contributions.*')) aria-current="page" @endif
+                               class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                Prispevki
+                            </a>
+                        </li>
+
+                        @if (auth()->user()->isModerator())
+                            <li>
+                                <a href="{{ route('moderation.index') }}"
+                                   @if (request()->routeIs('moderation.*')) aria-current="page" @endif
+                                   class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                    Moderacija
+                                </a>
+                            </li>
+                        @endif
+
+                        @if (auth()->user()->isAdmin())
+                            <li>
+                                <a href="{{ route('admin.users.index') }}"
+                                   @if (request()->routeIs('admin.*')) aria-current="page" @endif
+                                   class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                    Skrbnik
+                                </a>
+                            </li>
+                        @endif
+
+                        <li>
+                            <form method="post" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                    Odjava ({{ auth()->user()->name }})
+                                </button>
+                            </form>
+                        </li>
+                    @else
+                        <li>
+                            <a href="{{ route('login') }}"
+                               class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                Prijava
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('register') }}"
+                               class="text-ink-soft underline-offset-[5px] transition hover:text-ink hover:underline">
+                                Registracija
+                            </a>
+                        </li>
+                    @endauth
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="vsebina" class="flex-1">
+        @if (session('status'))
+            <div class="mx-auto w-full max-w-[68rem] px-5 pt-6 sm:px-8">
+                <p class="border-l-2 border-ink pl-3 text-[15px] text-ink" role="status">{{ session('status') }}</p>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
