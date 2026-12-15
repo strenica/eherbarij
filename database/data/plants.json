@@ -1,0 +1,715 @@
+[
+  {
+    "slug": "monstera-deliciosa",
+    "name_sl": "Monstera",
+    "name_lat": "Monstera deliciosa",
+    "family": "kobilice (Araceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "rahla mešanica za sobne rastline z lubjem in perlitom, dobro prepustna",
+    "temp_min": 16,
+    "temp_max": 28,
+    "humidity": "srednja do visoka (50–70 %)",
+    "size": "do 250 cm, listi do 60 cm",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [],
+    "harvest": [],
+    "care": "Zalivaj, ko zgornje 3 cm zemlje presuši – približno tedensko poleti, na 10 do 14 dni pozimi. Postavi jo na svetlo mesto brez neposrednega opoldanskega sonca in ji priskrbi oporo za zračne korenine. Listje občasno obriši z vlažno krpo, ker prah zavira fotosintezo.",
+    "diseases": "koreninska gniloba ob zastajanju vode, bakterijska pegavost listov, rdeča pršica ob suhem zraku",
+    "problems": "Rumenenje spodnjih listov pomeni premočenje; rjavi in suhi robovi nastanejo ob suhem zraku ali prepih; listi brez rež kažejo na premalo svetlobe.",
+    "pets": "strupena za mačke in pse – kalcijevi oksalati dražijo ustno sluznico in povzročijo slinjenje",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "ficus-elastica",
+    "name_sl": "Gumeni fikus",
+    "name_lat": "Ficus elastica",
+    "family": "murvovke (Moraceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "rodovitna, dobro prepustna zemlja za sobne rastline",
+    "temp_min": 15,
+    "temp_max": 27,
+    "humidity": "srednja (40–60 %)",
+    "size": "do 200 cm v stanovanju",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [],
+    "harvest": [],
+    "care": "Zalivaj, ko se zgornja plast zemlje posuši, pozimi redkeje. Rastlina ne prenaša premikanja – izberi ji stalno mesto s svetlo, posredno svetlobo. Enkrat mesečno jo pognoji v obdobju rasti, od aprila do septembra.",
+    "diseases": "koreninska gniloba, listne uši, pršice",
+    "problems": "Odpadanje listov po prestavitvi ali prepihu je običajen odziv; rjave lise na listih nastanejo zaradi sončnih ožigov ali premočenja.",
+    "pets": "strupena – mlečni sok draži kožo in sluznico",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "dracaena-trifasciata",
+    "name_sl": "Sansevieria",
+    "name_lat": "Dracaena trifasciata",
+    "family": "beluševke (Asparagaceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "senca",
+    "water": "malo",
+    "soil": "peščena, zelo prepustna mešanica s perlitom ali peskom",
+    "temp_min": 12,
+    "temp_max": 30,
+    "humidity": "nizka do srednja (30–50 %)",
+    "size": "40–120 cm",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [],
+    "harvest": [],
+    "care": "Najbolj pogosta napaka je preveč vode. Zalivaj šele, ko je zemlja popolnoma suha, pozimi na tri do štiri tedne. Preživi tudi na slabše osvetljenem mestu in ob suhem zraku, zato je primerna za začetnike.",
+    "diseases": "koreninska gniloba, mehka gniloba listov",
+    "problems": "Mehki, prosojni listi pomenijo premočenje; nagubani listi kažejo na dolgotrajno sušo; rjave konice se pojavijo ob trdi vodi.",
+    "pets": "strupena za mačke in pse – saponini povzročijo bruhanje in drisko",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "epipremnum-aureum",
+    "name_sl": "Pota",
+    "name_lat": "Epipremnum aureum",
+    "family": "kobilice (Araceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "navadna sobna zemlja z dodatkom perlita",
+    "temp_min": 17,
+    "temp_max": 29,
+    "humidity": "srednja (50–60 %)",
+    "size": "do 2 m kot plezalka",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [],
+    "harvest": [],
+    "care": "Zalivaj, ko vrhnja plast zemlje presuši. Rastlina prenaša tudi slabšo svetlobo, a šarje postanejo bolj izrazite na svetlem mestu. Odrezane poganjke enostavno ukoreniniš v vodi.",
+    "diseases": "koreninska gniloba, listne uši",
+    "problems": "Bledi listi ob premalo svetlobe; rumenenje ob premočenju; suhe konice ob suhem zraku.",
+    "pets": "strupena – kalcijevi oksalati, slinjenje in draženje ust",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "aloe-vera",
+    "name_sl": "Aloja",
+    "name_lat": "Aloe vera",
+    "family": "asfodelovke (Asphodelaceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "sonce",
+    "water": "malo",
+    "soil": "kaktusova mešanica z velikim deležem peska in gramoza",
+    "temp_min": 10,
+    "temp_max": 32,
+    "humidity": "nizka (30–40 %)",
+    "size": "30–60 cm",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [],
+    "harvest": [],
+    "care": "Potrebuje veliko svetlobe in redno sušo. Zalivaj temeljito, a šele ko je zemlja popolnoma suha, poleti na dva do tri tedne. Pozimi jo postavi na hladnejše mesto in zalivanje omeji na enkrat mesečno.",
+    "diseases": "gniloba korenin in srca, predvsem ob zastajanju vode",
+    "problems": "Rjavi, mehki listi ob premočenju; tanki in zviti listi ob suši; bled videz ob premalo svetlobe.",
+    "pets": "strupena – antrakvinoni povzročijo bruhanje in drisko pri mačkah in psih",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "schlumbergera-truncata",
+    "name_sl": "Božični kaktus",
+    "name_lat": "Schlumbergera truncata",
+    "family": "kaktejevke (Cactaceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "prepustna mešanica za kakteje z listnim kompostom",
+    "temp_min": 12,
+    "temp_max": 24,
+    "humidity": "srednja (50–60 %)",
+    "size": "20–40 cm",
+    "difficulty": "srednja",
+    "sowing": [],
+    "flowering": [
+      11,
+      12,
+      1
+    ],
+    "harvest": [],
+    "care": "Od septembra do novembra potrebuje krajše dneve in hladnejše noči (12–15 °C), da oblikuje popke. Takrat zalivaj zmerno; ko se popki odprejo, zalivanje nekoliko povečaj, premikanja pa se izogibaj, ker popki odpadajo.",
+    "diseases": "gniloba korenin, siva plesen ob hladnem in vlažnem okolju",
+    "problems": "Odpadanje popkov ob premikanju, prepihu ali nihanju temperature; mehki členki ob premočenju.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "phalaenopsis",
+    "name_sl": "Metuljasta orhideja",
+    "name_lat": "Phalaenopsis",
+    "family": "orhidejevke (Orchidaceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "malo",
+    "soil": "lubje za orhideje, brez navadne zemlje",
+    "temp_min": 18,
+    "temp_max": 27,
+    "humidity": "visoka (60–70 %)",
+    "size": "30–70 cm s cvetnim steblom",
+    "difficulty": "srednja",
+    "sowing": [],
+    "flowering": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11,
+      12
+    ],
+    "harvest": [],
+    "care": "Zalivaj s potopitvijo korenin v vodo za 10 minut, ko lubje presuši – približno tedensko. Nikoli ne puščaj vode v osrednji rozeti. Po cvetenju steblo odreži nad drugim očesom, da požene novo.",
+    "diseases": "gniloba korenin in srca, ožig listov, glivične pegavosti",
+    "problems": "Nagubani listi pomenijo premalo vode; rumenenje in odpadanje listov ob premočenju; brez cvetenja ob premalo svetlobe ali premalo razlike med dnevno in nočno temperaturo.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "American Orchid Society: Phalaenopsis culture"
+    ]
+  },
+  {
+    "slug": "saintpaulia-ionantha",
+    "name_sl": "Afriška vijolica",
+    "name_lat": "Saintpaulia ionantha",
+    "family": "gesnerijevke (Gesneriaceae)",
+    "type": "sobna",
+    "indoor": true,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "rahla, humusna zemlja za sobne rastline",
+    "temp_min": 17,
+    "temp_max": 25,
+    "humidity": "srednja do visoka (50–70 %)",
+    "size": "15–25 cm",
+    "difficulty": "srednja",
+    "sowing": [],
+    "flowering": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "harvest": [],
+    "care": "Zalivaj od spodaj ali po robu lonca, da listi ostanejo suhi. Potrebuje enakomerno toploto brez prepiha in 12 do 14 ur svetlobe dnevno. Cveti v valovih, zato po mirovanju ne sklepaj, da je rastlina propadla.",
+    "diseases": "siva plesen, gniloba koreničnika, listne pegavosti",
+    "problems": "Rjave pege na listih nastanejo od hladne vode; rastlina ne cveti ob premalo svetlobe; mehka sredina pomeni premočenje.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "ocimum-basilicum",
+    "name_sl": "Bazilika",
+    "name_lat": "Ocimum basilicum",
+    "family": "ustnatice (Lamiaceae)",
+    "type": "zelišče",
+    "indoor": true,
+    "light": "sonce",
+    "water": "veliko",
+    "soil": "rodovitna, humusna zemlja z dobro prepustnostjo",
+    "temp_min": 15,
+    "temp_max": 30,
+    "humidity": "srednja (50–60 %)",
+    "size": "20–50 cm",
+    "difficulty": "srednja",
+    "sowing": [
+      3,
+      4,
+      5
+    ],
+    "flowering": [
+      7,
+      8,
+      9
+    ],
+    "harvest": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Sej na toplo od marca do maja, na prosto presadi po 15. maju, ko ni več nevarnosti pozebe. Zalivaj pogosto, a ne stoječe – bazilika hitro podleže gnilobi koreničnika. Vrhove redno ščipaj, da ostane košata in ne gre v cvet.",
+    "diseases": "siva plesen, gniloba koreničnika, fuzarijska uvelost",
+    "problems": "Rastlina ovene kljub vlažni zemlji pri gnilobi korenin; rumenenje listov ob pomanjkanju dušika; ožigi na listih ob močnem popoldanskem soncu.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "Semenarna Ljubljana: navodila za setev"
+    ]
+  },
+  {
+    "slug": "salvia-rosmarinus",
+    "name_sl": "Rožmarin",
+    "name_lat": "Salvia rosmarinus",
+    "family": "ustnatice (Lamiaceae)",
+    "type": "zelišče",
+    "indoor": false,
+    "light": "sonce",
+    "water": "malo",
+    "soil": "peščena, apnenčasta, zelo prepustna zemlja",
+    "temp_min": -8,
+    "temp_max": 30,
+    "humidity": "nizka (30–40 %)",
+    "size": "60–150 cm",
+    "difficulty": "srednja",
+    "sowing": [
+      3,
+      4
+    ],
+    "flowering": [
+      4,
+      5,
+      6
+    ],
+    "harvest": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Potrebuje polno sonce in odcedno zemljo; zastajanje vode je zanj usodno. Zalivaj redko in globoko, pozimi skoraj nič. V loncu ga pozimi prestavi na zavetrno mesto ali v hladno svetlobo, ker hude zime brez zaščite ne preživi.",
+    "diseases": "gniloba korenin ob premočenju, siva plesen pozimi",
+    "problems": "Rjavi, suhi poganjki po zimi kažejo na pozebo; rumenenje ob pomanjkanju železa; rastlina propade ob težkih, zbiteh tleh.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "mentha-piperita",
+    "name_sl": "Poprova meta",
+    "name_lat": "Mentha × piperita",
+    "family": "ustnatice (Lamiaceae)",
+    "type": "zelišče",
+    "indoor": false,
+    "light": "polsenca",
+    "water": "veliko",
+    "soil": "vlažna, humusna zemlja",
+    "temp_min": -15,
+    "temp_max": 28,
+    "humidity": "srednja do visoka (60–70 %)",
+    "size": "40–80 cm",
+    "difficulty": "lahka",
+    "sowing": [
+      4,
+      5
+    ],
+    "flowering": [
+      7,
+      8
+    ],
+    "harvest": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Goji v loncu, ker se z živimi koreninami hitro razraste po vrtu. Zalivaj redno, zemlja naj ostane vlažna. Redno obrezuj vrhove; za močno aromo odstrani cvetne popke.",
+    "diseases": "rja, gniloba korenin ob zastajanju vode, listna pegavost",
+    "problems": "Rja se kaže kot oranžne pege na spodnji strani listov; listi se sušijo ob presušenih tleh; rastlina izgubi okus, če požene v cvet.",
+    "pets": "strupena za mačke in pse v večjih količinah – mentol in menton dražita prebavila",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "allium-schoenoprasum",
+    "name_sl": "Drobnjak",
+    "name_lat": "Allium schoenoprasum",
+    "family": "lukovke (Amaryllidaceae)",
+    "type": "zelišče",
+    "indoor": false,
+    "light": "sonce",
+    "water": "srednje",
+    "soil": "rodovitna, vlažna zemlja z dodatkom komposta",
+    "temp_min": -20,
+    "temp_max": 28,
+    "humidity": "srednja (50–60 %)",
+    "size": "20–40 cm",
+    "difficulty": "lahka",
+    "sowing": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "flowering": [
+      5,
+      6,
+      7
+    ],
+    "harvest": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sej na prosto od marca do maja ali avgusta do septembra v vrstice 20 cm narazen. Redno zalivaj, a brez zastajanja vode. Strizi 2 cm nad zemljo, pa bo pognal nove liste; vsaki dve do tri leta ga razdelitev ohrani bujnega.",
+    "diseases": "rja, gniloba čebulic ob premočenju",
+    "problems": "Rumeni listi ob suši ali pomanjkanju dušika; oranžne pege pri rji; gosta ruša brez obrezovanja postane votla v sredini.",
+    "pets": "strupen za mačke in pse – organski disulfidi poškodujejo rdeče krvničke",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "petroselinum-crispum",
+    "name_sl": "Peteršilj",
+    "name_lat": "Petroselinum crispum",
+    "family": "kobulnice (Apiaceae)",
+    "type": "zelišče",
+    "indoor": false,
+    "light": "polsenca",
+    "water": "srednje",
+    "soil": "globoka, rodovitna zemlja brez svežega gnoja",
+    "temp_min": -12,
+    "temp_max": 26,
+    "humidity": "srednja (50–60 %)",
+    "size": "30–60 cm",
+    "difficulty": "srednja",
+    "sowing": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "flowering": [
+      6,
+      7
+    ],
+    "harvest": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Kaljenje traja tri do štiri tedne, zato sej redkeje in potrpežljivo zalivaj. Najbolje uspeva na delno osenčenem, vlažnem mestu. Ne presajaj ga, ker slabo prenaša premikanje korenine; listje strizi od zunanjih listov.",
+    "diseases": "listna pegavost, gniloba korenin, pepelovka",
+    "problems": "Rumenenje listov ob pomanjkanju dušika; rastlina požene v cvet in listje otrdi v vročini; zastajanje vode povzroči gnilobo korenine.",
+    "pets": "strupen za mačke in pse – furanokumarini in oksalati",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "lavandula-angustifolia",
+    "name_sl": "Sivka",
+    "name_lat": "Lavandula angustifolia",
+    "family": "ustnatice (Lamiaceae)",
+    "type": "zelišče",
+    "indoor": false,
+    "light": "sonce",
+    "water": "malo",
+    "soil": "peščena, apnenčasta, odcedna zemlja",
+    "temp_min": -15,
+    "temp_max": 32,
+    "humidity": "nizka (30–40 %)",
+    "size": "40–80 cm",
+    "difficulty": "lahka",
+    "sowing": [
+      3,
+      4,
+      9
+    ],
+    "flowering": [
+      6,
+      7,
+      8
+    ],
+    "harvest": [
+      6,
+      7
+    ],
+    "care": "Sadi jo na najbolj sončno in suho mesto na vrtu. Ne prenaša težkih, mokrih tal in gnojenja z dušikom. Po cvetenju jo obreži za tretjino, vendar ne v star, olesenel del, ki ne požene več.",
+    "diseases": "gniloba korenin, siva plesen ob vlažnem poletju",
+    "problems": "Olesenela, prazna sredina je posledica prepoznega ali preglobokega obrezovanja; propadanje pozimi ob zastajanju vode; malo cvetov ob premalo sonca.",
+    "pets": "strupena za mačke in pse – linalool in linalil acetat",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "solanum-lycopersicum",
+    "name_sl": "Paradižnik",
+    "name_lat": "Solanum lycopersicum",
+    "family": "razhudnikovke (Solanaceae)",
+    "type": "vrtnina",
+    "indoor": false,
+    "light": "sonce",
+    "water": "veliko",
+    "soil": "rodovitna, humusna zemlja z izdatnim kompostom",
+    "temp_min": 12,
+    "temp_max": 30,
+    "humidity": "srednja (50–65 %)",
+    "size": "80–200 cm",
+    "difficulty": "srednja",
+    "sowing": [
+      2,
+      3,
+      4
+    ],
+    "flowering": [
+      6,
+      7,
+      8
+    ],
+    "harvest": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sej v notranjosti od februarja do aprila, na prosto presadi po 15. maju. Zalivaj enakomerno in globoko dva- do trikrat tedensko; nihanja med sušo in premočenjem povzročijo razpoke na plodovih. Visoke sorte priveži k opori in odstranjuj zalistnike.",
+    "diseases": "krompirjeva plesen, siva plesen, fuzarijska uvelost, virus mozaika",
+    "problems": "Črne pege s svetlim robom so znak krompirjeve plesni, ki jo pospeši hladno in vlažno vreme; razpoke na plodovih nastanejo ob neenakomernem zalivanju; zviti listi kažejo na vročinski stres ali pomanjkanje kalcija.",
+    "pets": "strupen za mačke in pse – zeleni deli in nezreli plodovi vsebujejo solanin",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "lactuca-sativa",
+    "name_sl": "Solata",
+    "name_lat": "Lactuca sativa",
+    "family": "nebinovke (Asteraceae)",
+    "type": "vrtnina",
+    "indoor": false,
+    "light": "polsenca",
+    "water": "veliko",
+    "soil": "rahla, humusna zemlja, bogata z dušikom",
+    "temp_min": 5,
+    "temp_max": 25,
+    "humidity": "srednja do visoka (60–70 %)",
+    "size": "20–30 cm",
+    "difficulty": "lahka",
+    "sowing": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "flowering": [
+      6,
+      7,
+      8
+    ],
+    "harvest": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sej v presledkih 25 cm, v plitve vrste, ker seme potrebuje svetlobo za kalitev. Zalivaj redno in plitvo – solata ima plitve korenine in hitro ovene. V vročini jo zasenči, ker nad 25 °C požene v cvet in listi postanejo grenki.",
+    "diseases": "siva plesen, solatna plesen (Bremia), gniloba koreničnika",
+    "problems": "Grenkoba zaradi vročine in poganjanja v cvet; mehki, gnili spodnji listi ob zastajanju vode; luknje na listih so delo polžev.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "Semenarna Ljubljana: navodila za setev"
+    ]
+  },
+  {
+    "slug": "cucurbita-pepo",
+    "name_sl": "Bučka",
+    "name_lat": "Cucurbita pepo",
+    "family": "bučevke (Cucurbitaceae)",
+    "type": "vrtnina",
+    "indoor": false,
+    "light": "sonce",
+    "water": "veliko",
+    "soil": "rodovitna, humusna zemlja z veliko komposta",
+    "temp_min": 10,
+    "temp_max": 30,
+    "humidity": "srednja (50–65 %)",
+    "size": "60–100 cm, plodovi 15–25 cm",
+    "difficulty": "lahka",
+    "sowing": [
+      5,
+      6
+    ],
+    "flowering": [
+      6,
+      7,
+      8
+    ],
+    "harvest": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sej na prosto šele po 15. maju, ko je zemlja topla vsaj 12 °C. Zalivaj ob korenini, ne po listju, da preprečiš plesni. Plodove obiraj mlade, okrog 15 cm; rastlina hitro propade, če plodovi dozorijo preveliki.",
+    "diseases": "pepelovka, siva plesen, virusi mozaika",
+    "problems": "Sivi, prašni madeži na listih so pepelovka; odpadanje cvetov brez plodov pomeni slabo oprašitev, saj so ženski cvetovi odprti le en dan; gniloba na koncu ploda nastane pri pomanjkanju kalcija.",
+    "pets": "strupena za mačke in pse – nezreli plodovi in listi vsebujejo kukurbitacine",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "fragaria-ananassa",
+    "name_sl": "Jagoda",
+    "name_lat": "Fragaria × ananassa",
+    "family": "rožnice (Rosaceae)",
+    "type": "vrtnina",
+    "indoor": false,
+    "light": "sonce",
+    "water": "srednje",
+    "soil": "humusna, rahlo kisla zemlja z dobrim odtokom",
+    "temp_min": -12,
+    "temp_max": 28,
+    "humidity": "srednja (50–60 %)",
+    "size": "15–30 cm, širjenje s pritlikami",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [
+      4,
+      5
+    ],
+    "harvest": [
+      5,
+      6,
+      7
+    ],
+    "care": "Sadi jo od avgusta do septembra, srce rastline naj bo v ravni z zemljo. Zalivaj redno v času cvetenja in zorenja, a ne po plodovih. Pomanjšuj pritlike in tretje leto rastlino presadi, ker izgubi rodnost. Slama pod plodovi prepreči gnilobo.",
+    "diseases": "siva plesen, jagodna pegavost, rdeča koreninska gniloba",
+    "problems": "Sivi prevleki na plodovih so siva plesen; drobni in grenki plodovi nastanejo ob suši v času zorenja; listi z rdečkastimi pegami kažejo jagodno pegavost.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "Semenarna Ljubljana: navodila za setev"
+    ]
+  },
+  {
+    "slug": "rosa",
+    "name_sl": "Vrtnica",
+    "name_lat": "Rosa",
+    "family": "rožnice (Rosaceae)",
+    "type": "grm",
+    "indoor": false,
+    "light": "sonce",
+    "water": "srednje",
+    "soil": "globotna, rodovitna ilovnata zemlja z dobrim odtokom",
+    "temp_min": -20,
+    "temp_max": 30,
+    "humidity": "srednja (50–60 %)",
+    "size": "60–150 cm",
+    "difficulty": "srednja",
+    "sowing": [],
+    "flowering": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "harvest": [],
+    "care": "Sadi na sončno mesto z dobrim pretokom zraka, saj zastoj zraka pospeši glivične bolezni. Zalivaj ob korenini, ne po listju. Zgodaj spomladi obreži na tri do pet očes in odstrani šibke ter križajoče se poganjke; po prvem cvetenju odstranjuj odcvetele cvetove.",
+    "diseases": "pepelovka, črna pegavost, rja, listne uši",
+    "problems": "Beli prah na listih je pepelovka; črne pege z rumenim robom so črna pegavost, ki se širi po deževju; slepi poganjki brez cvetov nastanejo ob preveč dušika in premalo sonca.",
+    "pets": "ni strupena za mačke in pse",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  },
+  {
+    "slug": "tulipa",
+    "name_sl": "Tulipan",
+    "name_lat": "Tulipa",
+    "family": "lilijevke (Liliaceae)",
+    "type": "čebulnica",
+    "indoor": false,
+    "light": "sonce",
+    "water": "srednje",
+    "soil": "prepustna, peščena ilovica z dodatkom komposta",
+    "temp_min": -20,
+    "temp_max": 25,
+    "humidity": "srednja (40–60 %)",
+    "size": "20–60 cm",
+    "difficulty": "lahka",
+    "sowing": [],
+    "flowering": [
+      3,
+      4,
+      5
+    ],
+    "harvest": [],
+    "care": "Čebulice posadi od oktobra do novembra, 10 do 15 cm globoko in 10 cm narazen. Potrebujejo hladno zimsko obdobje za cvetenje. Po cvetenju odstrani le cvet, liste pa pusti do rumenenja, ker čebulici shranjujejo hrano za naslednje leto.",
+    "diseases": "tulipanova ožig (Botrytis), gniloba čebulic, virusi s progami na cvetovih",
+    "problems": "Sivi madeži na listih so tulipanov ožig, ki ga pospeši vlažno in hladno pomladno vreme; slepe čebulice ne cvetijo zaradi premajhne globine ali prezgodnjega reza listov; glodanje čebulic povzročajo miši.",
+    "pets": "strupen za mačke in pse – tulipozidi v čebulici in listih",
+    "sources": [
+      "Kew: Plants of the World Online",
+      "ASPCA: Toxic and Non-Toxic Plants"
+    ]
+  }
+]

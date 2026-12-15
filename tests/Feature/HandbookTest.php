@@ -1,0 +1,94 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Plant;
+use Database\Seeders\PlantSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class HandbookTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(PlantSeeder::class);
+    }
+
+    public function test_prirocnik_prikaze_vse_rastline(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Monstera')
+            ->assertSee('Tulipan')
+            ->assertSee('20 rastlin');
+    }
+
+    public function test_iskanje_po_slovenskem_imenu(): void
+    {
+        $this->get('/?q=bazilika')
+            ->assertOk()
+            ->assertSee('Bazilika')
+            ->assertDontSee('Monstera deliciosa');
+    }
+
+    public function test_iskanje_deluje_brez_sumnikov(): void
+    {
+        $this->get('/?q=zelisce')
+            ->assertOk()
+            ->assertSee('Bazilika')
+            ->assertSee('Rožmarin');
+    }
+
+    public function test_iskanje_po_latinskem_imenu(): void
+    {
+        $this->get('/?q=Solanum')
+            ->assertOk()
+            ->assertSee('Paradižnik');
+    }
+
+    public function test_filter_po_svetlobi_in_notranjosti(): void
+    {
+        $this->get('/?light=sonce&indoor=1')
+            ->assertOk()
+            ->assertSee('Aloja')
+            ->assertSee('Bazilika')
+            ->assertDontSee('Monstera deliciosa');
+    }
+
+    public function test_filter_brez_zadetkov_prikaze_namig(): void
+    {
+        $this->get('/?q=xyzzy')
+            ->assertOk()
+            ->assertSee('Ni rastline, ki bi ustrezala');
+    }
+
+    public function test_stran_rastline_prikaze_podatke_in_vire(): void
+    {
+        $this->get('/rastlina/monstera-deliciosa')
+            ->assertOk()
+            ->assertSee('Kako jo negovati')
+            ->assertSee('Pogoste bolezni')
+            ->assertSee('Kew: Plants of the World Online')
+            ->assertSee('Strupena za hišne ljubljenčke');
+    }
+
+    public function test_neobjavljena_rastlina_ni_dostopna(): void
+    {
+        $plant = Plant::where('slug', 'tulipa')->firstOrFail();
+        $plant->update(['published' => false]);
+
+        $this->get('/rastlina/tulipa')->assertNotFound();
+    }
+
+    public function test_api_vrne_seznam_v_json(): void
+    {
+        $this->getJson('/api/rastline?light=sonce')
+            ->assertOk()
+            ->assertJsonStructure(['count', 'data' => [['slug', 'name_sl', 'name_lat', 'light', 'url']]])
+            ->assertJsonPath('data.0.light', 'sonce');
+    }
+}

@@ -1,0 +1,139 @@
+{
+  "Monstera deliciosa": {
+    "file": "images/plants/monstera-deliciosa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Monstera_deliciosa2.jpg/1280px-Monstera_deliciosa2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Monstera_deliciosa2.jpg"
+  },
+  "Ficus elastica": {
+    "file": "images/plants/ficus-elastica.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ficus_elastica_leaves_02.JPG/1280px-Ficus_elastica_leaves_02.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "B.navez",
+    "page": "https://commons.wikimedia.org/wiki/File:Ficus_elastica_leaves_02.JPG"
+  },
+  "Dracaena trifasciata": {
+    "file": "images/plants/dracaena-trifasciata.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg/1280px-Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Mokkie",
+    "page": "https://commons.wikimedia.org/wiki/File:Snake_Plant_(Sansevieria_trifasciata_%27Laurentii%27).jpg"
+  },
+  "Epipremnum aureum": {
+    "file": "images/plants/epipremnum-aureum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Money_Plant_%28Epipremnum_aureum%29_4.jpg/1280px-Money_Plant_%28Epipremnum_aureum%29_4.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Mokkie",
+    "page": "https://commons.wikimedia.org/wiki/File:Money_Plant_(Epipremnum_aureum)_4.jpg"
+  },
+  "Aloe vera": {
+    "file": "images/plants/aloe-vera.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/1280px-Aloe_vera_flower_inset.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Collage by en:User:MidgleyDJ, original images from Wikimedia commons (Image:Aloe_vera_offsets.jpg and Image:Aloe_vera_C.",
+    "page": "https://commons.wikimedia.org/wiki/File:Aloe_vera_flower_inset.png"
+  },
+  "Schlumbergera truncata": {
+    "file": "images/plants/schlumbergera-truncata.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Schlumbergera_truncata_%28Exotic_Flora_Plate_20%29.jpg/1280px-Schlumbergera_truncata_%28Exotic_Flora_Plate_20%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Hooker, William Jackson, Sir\n\nBlackwood, William, publisher; Cadell, Thomas, publisher; Swan, Joseph, engraver",
+    "page": "https://commons.wikimedia.org/wiki/File:Schlumbergera_truncata_(Exotic_Flora_Plate_20).jpg"
+  },
+  "Phalaenopsis": {
+    "file": "images/plants/phalaenopsis.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Phalaenopsis_philippinensis_NationalOrchidGarden-Singapore.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 3.0",
+    "artist": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_philippinensis_NationalOrchidGarden-Singapore.jpg"
+  },
+  "Saintpaulia ionantha": {
+    "file": "images/plants/saintpaulia-ionantha.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/2007-04-20Saintpaulia_ionantha04.jpg/1280px-2007-04-20Saintpaulia_ionantha04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wildfeuer",
+    "page": "https://commons.wikimedia.org/wiki/File:2007-04-20Saintpaulia_ionantha04.jpg"
+  },
+  "Ocimum basilicum": {
+    "file": "images/plants/ocimum-basilicum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/1280px-Ocimum_basilicum_8zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Photo by David J. Stang",
+    "page": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg"
+  },
+  "Salvia rosmarinus": {
+    "file": "images/plants/salvia-rosmarinus.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rosemary_in_bloom.JPG/1280px-Rosemary_in_bloom.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Margalob",
+    "page": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG"
+  },
+  "Mentha × piperita": {
+    "file": "images/plants/mentha-piperita.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pfefferminze_natur_peppermint.jpg/1280px-Pfefferminze_natur_peppermint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Pfefferminze_natur_peppermint.jpg"
+  },
+  "Allium schoenoprasum": {
+    "file": "images/plants/allium-schoenoprasum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg/1280px-Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Ivar Leidus",
+    "page": "https://commons.wikimedia.org/wiki/File:Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg"
+  },
+  "Petroselinum crispum": {
+    "file": null,
+    "note": "ni naslovne slike"
+  },
+  "Lavandula angustifolia": {
+    "file": "images/plants/lavandula-angustifolia.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "Public domain",
+    "artist": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg"
+  },
+  "Solanum lycopersicum": {
+    "file": "images/plants/solanum-lycopersicum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/1280px-Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Softeis",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+  },
+  "Lactuca sativa": {
+    "file": "images/plants/lactuca-sativa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Iceberg_lettuce_in_SB.jpg/1280px-Iceberg_lettuce_in_SB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 1.0",
+    "artist": "en:User:Geographer",
+    "page": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_SB.jpg"
+  },
+  "Cucurbita pepo": {
+    "file": "images/plants/cucurbita-pepo.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Cucurbita_pepo_collage_1.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 1.0",
+    "artist": "Various",
+    "page": "https://commons.wikimedia.org/wiki/File:Cucurbita_pepo_collage_1.png"
+  },
+  "Fragaria × ananassa": {
+    "file": "images/plants/fragaria-ananassa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/1280px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Ivar Leidus",
+    "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+  },
+  "Rosa": {
+    "file": "images/plants/rosa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rosa_rubiginosa_1.jpg/1280px-Rosa_rubiginosa_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Stan Shebs",
+    "page": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg"
+  },
+  "Tulipa": {
+    "file": "images/plants/tulipa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG/1280px-%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Dina L",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG"
+  }
+}

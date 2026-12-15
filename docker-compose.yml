@@ -1,0 +1,53 @@
+name: herbarij
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: herbarij
+      POSTGRES_USER: herbarij
+      POSTGRES_PASSWORD: herbarij
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U herbarij -d herbarij"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      target: app
+    environment:
+      APP_NAME: Herbarij
+      APP_ENV: local
+      # Ključ velja samo za lokalni razvoj. V produkciji se nastavi kot skrivnost.
+      APP_KEY: "base64:aOnFV5yH52DsuAgygSKFSw3bOFf7HktfEnQ+taHqGfM="
+      APP_DEBUG: "true"
+      APP_URL: "http://localhost:8080"
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: herbarij
+      DB_USERNAME: herbarij
+      DB_PASSWORD: herbarij
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - app
+
+volumes:
+  db:

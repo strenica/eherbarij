@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Paleta izhaja iz herbarijskega lista: hladnejši papir, črnilo, železni galun
+ * za povezave in rdeča žig za strupene primerke. Zelene ni – zeleno dajo rastline.
+ */
+@theme {
+    --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Newsreader', ui-serif, Georgia, serif;
+
+    --color-paper: #f3f2ec;
+    --color-paper-deep: #e7e5dc;
+    --color-rule: #d2cfc2;
+    --color-ink: #1b1a15;
+    --color-ink-soft: #615d52;
+    --color-gall: #2f4b66;
+    --color-oxblood: #7c2d22;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        font-size: 17px;
+        line-height: 1.65;
+    }
+
+    ::selection {
+        @apply bg-ink text-paper;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-gall;
+    }
+
+    /* Številke v podatkih naj bodo poravnane, ne razmetane. */
+    .tnum {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .kbd {
+        @apply inline-block border border-rule px-1 text-[11px] leading-[1.5] text-ink-soft;
+        border-bottom-width: 2px;
+    }
+}
