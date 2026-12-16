@@ -5,7 +5,7 @@
 @section('content')
     <div class="mx-auto w-full max-w-[68rem] px-5 pt-14 sm:px-8 sm:pt-20">
         <h1 class="max-w-[38rem] font-display text-[2.5rem] leading-[1.06] tracking-[-0.015em] text-ink sm:text-[3.4rem]">
-            Dvajset rastlin za slovensko okno in vrt
+            Rastline za slovensko okno in vrt
         </h1>
 
         <p class="mt-5 max-w-[34rem] text-[17px] leading-[1.65] text-ink-soft">
