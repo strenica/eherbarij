@@ -43,9 +43,4 @@
     .tnum {
         font-variant-numeric: tabular-nums;
     }
-
-    .kbd {
-        @apply inline-block border border-rule px-1 text-[11px] leading-[1.5] text-ink-soft;
-        border-bottom-width: 2px;
-    }
 }

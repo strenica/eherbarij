@@ -22,12 +22,7 @@
               hx-trigger="submit, change, keyup changed delay:350ms from:input[name=q]">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
                 <div class="flex-1">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <label for="q" class="block text-[13px] text-ink-soft">Iskanje po imenu</label>
-                        <p class="hidden text-[13px] text-ink-soft sm:block" aria-hidden="true">
-                            s tipko <kbd class="kbd">/</kbd> skočiš v polje
-                        </p>
-                    </div>
+                    <label for="q" class="block text-[13px] text-ink-soft">Iskanje po imenu</label>
                     <input id="q" name="q" type="search" value="{{ $filters['q'] ?? '' }}"
                            placeholder="monstera, bazilika, Ocimum"
                            class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[17px] text-ink placeholder:text-ink-soft/60 focus:border-gall focus:outline-none focus:ring-0">
