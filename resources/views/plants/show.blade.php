@@ -51,9 +51,18 @@
             <figure>
                 <div class="border border-rule">
                     @if ($plant->cover_image)
-                        <img src="{{ asset($plant->cover_image) }}"
-                             alt="{{ $plant->name_sl }}, {{ $plant->name_lat }}"
-                             width="1280" height="960" class="block h-full w-full object-cover">
+                        @php
+                            $srcset = $plant->coverSrcset();
+                        @endphp
+                        <picture class="block">
+                            @if ($srcset)
+                                <source type="image/webp" srcset="{{ $srcset }}"
+                                        sizes="(min-width: 1024px) 520px, 100vw">
+                            @endif
+                            <img src="{{ asset($plant->cover_image) }}"
+                                 alt="{{ $plant->name_sl }}, {{ $plant->name_lat }}"
+                                 class="block h-full w-full object-cover">
+                        </picture>
                     @else
                         <div class="flex aspect-[4/3] items-center justify-center bg-paper-deep">
                             <span class="font-display text-[3rem] text-ink/20">{{ Str::substr($plant->name_sl, 0, 1) }}</span>

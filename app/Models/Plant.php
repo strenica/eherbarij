@@ -75,6 +75,25 @@ class Plant extends Model
         return $this->belongsToMany(User::class, 'favourites')->withTimestamps();
     }
 
+    /**
+     * WebP različici fotografije za srcset, če sta na disku.
+     */
+    public function coverSrcset(): ?string
+    {
+        if (! $this->cover_image) {
+            return null;
+        }
+
+        $small = preg_replace('/\.jpg$/', '-360.webp', $this->cover_image);
+        $large = preg_replace('/\.jpg$/', '-800.webp', $this->cover_image);
+
+        if (! file_exists(public_path($small)) || ! file_exists(public_path($large))) {
+            return null;
+        }
+
+        return asset($small).' 360w, '.asset($large).' 800w';
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('published', true);

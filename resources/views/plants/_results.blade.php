@@ -36,10 +36,19 @@
                         <span class="w-[84px] shrink-0 sm:w-[148px]">
                             <span class="block aspect-[4/3] overflow-hidden bg-paper-deep">
                                 @if ($plant->cover_image)
-                                    <img src="{{ asset($plant->cover_image) }}"
-                                         alt="{{ $plant->name_sl }}, {{ $plant->name_lat }}"
-                                         loading="lazy" width="1280" height="960"
-                                         class="h-full w-full object-cover">
+                                    @php
+                                        $srcset = $plant->coverSrcset();
+                                    @endphp
+                                    <picture class="block h-full w-full">
+                                        @if ($srcset)
+                                            <source type="image/webp" srcset="{{ $srcset }}"
+                                                    sizes="(min-width: 640px) 148px, 84px">
+                                        @endif
+                                        <img src="{{ asset($plant->cover_image) }}"
+                                             alt="{{ $plant->name_sl }}, {{ $plant->name_lat }}"
+                                             loading="lazy"
+                                             class="h-full w-full object-cover">
+                                    </picture>
                                 @else
                                     <span class="flex h-full w-full items-center justify-center font-display text-[2rem] text-ink/20">
                                         {{ Str::substr($plant->name_sl, 0, 1) }}
