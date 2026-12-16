@@ -15,12 +15,13 @@ class ModerationController extends Controller
         return view('moderation.index', [
             'pending' => Contribution::query()
                 ->where('status', ContributionStatus::Vpregledu)
+                ->where('author_id', '!=', auth()->id())
                 ->with(['author', 'plant'])
                 ->oldest()
                 ->get(),
             'reviewed' => Contribution::query()
                 ->whereIn('status', [ContributionStatus::Objavljeno, ContributionStatus::Zavrnjeno])
-                ->with(['author', 'plant', 'reviewer'])
+                ->with(['author', 'plant'])
                 ->latest('reviewed_at')
                 ->limit(10)
                 ->get(),

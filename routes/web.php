@@ -10,13 +10,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PlantController::class, 'index'])->name('home');
 Route::get('/rastlina/{plant:slug}', [PlantController::class, 'show'])->name('plants.show');
-Route::get('/api/rastline', [PlantController::class, 'api'])->name('api.plants');
 
 Route::middleware('guest')->group(function () {
     Route::get('/prijava', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/prijava', [AuthController::class, 'login'])->name('login.store');
     Route::get('/registracija', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/registracija', [AuthController::class, 'register'])->name('register.store');
+    Route::post('/registracija', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.store');
 });
 
 Route::post('/odjava', [AuthController::class, 'logout'])->middleware('auth')->name('logout');

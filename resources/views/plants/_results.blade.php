@@ -7,7 +7,6 @@
     };
 
     $count = $plants->count();
-    $handbookTotal = \App\Models\Plant::count();
 @endphp
 
 <div id="rezultati">
@@ -20,7 +19,7 @@
         <div class="border-b border-rule py-14">
             <p class="font-display text-[1.6rem] leading-tight text-ink">Ni rastline, ki bi ustrezala vsem omejitvam.</p>
             <p class="mt-2 max-w-[32rem] text-[15px] text-ink-soft">
-                V priročniku je {{ $handbookTotal }} {{ $plural($handbookTotal) }}. Odstranite eno od omejitev ali poskusite s krajšim iskalnim nizom.
+                V priročniku je {{ $total }} {{ $plural($total) }}. Odstranite eno od omejitev ali poskusite s krajšim iskalnim nizom.
             </p>
             <a href="{{ route('home') }}"
                class="mt-6 inline-block border-b border-ink pb-0.5 text-[15px] text-ink transition hover:text-gall hover:border-gall">

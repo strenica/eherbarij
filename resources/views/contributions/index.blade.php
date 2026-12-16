@@ -74,7 +74,7 @@
 
             <div>
                 <label for="title" class="block text-[13px] text-ink-soft">Naslov</label>
-                <input id="title" name="title" type="text" value="{{ old('title') }}" required
+                <input id="title" name="title" type="text" value="{{ \App\Support\Old::text('title') }}" required
                        class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[17px] text-ink focus:border-gall focus:outline-none focus:ring-0">
                 @error('title')
                     <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
@@ -95,7 +95,7 @@
             <div>
                 <label for="body" class="block text-[13px] text-ink-soft">Besedilo (vsaj 20 znakov)</label>
                 <textarea id="body" name="body" rows="6" required
-                          class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] leading-relaxed text-ink focus:border-gall focus:outline-none focus:ring-0">{{ old('body') }}</textarea>
+                          class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] leading-relaxed text-ink focus:border-gall focus:outline-none focus:ring-0">{{ \App\Support\Old::text('body') }}</textarea>
                 @error('body')
                     <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
                 @enderror

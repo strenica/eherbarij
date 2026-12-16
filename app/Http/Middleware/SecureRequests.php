@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * V produkciji preusmeri na HTTPS in doda varnostne glave.
+ * V produkciji preusmeri na HTTPS. Varnostne glave dodaja nginx.
  */
 class SecureRequests
 {
@@ -17,13 +17,8 @@ class SecureRequests
             return redirect()->secure($request->getRequestUri(), 301);
         }
 
-        $response = $next($request);
-
-        $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
-        $response->headers->set('X-Content-Type-Options', 'nosniff');
-        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-
-        return $response;
+        // Varnostne glave dodaja nginx, da veljajo tudi za odgovore brez aplikacije
+        // (404, 419, statika), zato jih tu ne podvajamo.
+        return $next($request);
     }
 }

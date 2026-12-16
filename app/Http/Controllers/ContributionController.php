@@ -7,6 +7,7 @@ use App\Models\Contribution;
 use App\Models\Plant;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ContributionController extends Controller
@@ -14,7 +15,7 @@ class ContributionController extends Controller
     public function index(Request $request): View
     {
         return view('contributions.index', [
-            'contributions' => $request->user()->contributions()->latest()->get(),
+            'contributions' => $request->user()->contributions()->with('plant')->latest()->get(),
             'handbook' => Plant::query()->published()->orderBy('name_sl')->get(),
         ]);
     }
@@ -24,7 +25,11 @@ class ContributionController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'max:160'],
             'body' => ['required', 'string', 'min:20', 'max:8000'],
-            'plant_id' => ['nullable', 'exists:plants,id'],
+            'plant_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('plants', 'id')->where('published', true),
+            ],
         ]);
 
         $request->user()->contributions()->create($data + ['status' => ContributionStatus::Osnutek]);

@@ -105,19 +105,20 @@ class Plant extends Model
      */
     public function scopeFilter(Builder $query, array $filters): Builder
     {
-        return $query
-            ->when($filters['q'] ?? null, function (Builder $query, string $term) {
-                $term = SearchText::normalize($term);
+        $term = $filters['q'] ?? '';
 
-                if ($term === '') {
-                    // Iskani niz so sama ločila ali smeški, zato ne ustreza nobena rastlina.
-                    $query->whereRaw('1 = 0');
+        if ($term !== '') {
+            $term = SearchText::normalize($term);
 
-                    return;
-                }
-
+            if ($term === '') {
+                // Iskani niz so sama ločila ali smeški, zato ne ustreza nobena rastlina.
+                $query->whereRaw('1 = 0');
+            } else {
                 $query->whereRaw("search_text LIKE ? ESCAPE '\\'", [SearchText::pattern($term)]);
-            })
+            }
+        }
+
+        return $query
             ->when($filters['light'] ?? null, fn (Builder $query, string $value) => $query->where('light', $value))
             ->when($filters['water'] ?? null, fn (Builder $query, string $value) => $query->where('water', $value))
             ->when($filters['difficulty'] ?? null, fn (Builder $query, string $value) => $query->where('difficulty', $value))

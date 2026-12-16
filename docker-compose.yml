@@ -25,7 +25,7 @@ services:
       APP_NAME: Herbarij
       APP_ENV: "${APP_ENV:-production}"
       # Ključ velja samo za lokalni razvoj. V produkciji se nastavi kot skrivnost.
-      APP_KEY: "base64:aOnFV5yH52DsuAgygSKFSw3bOFf7HktfEnQ+taHqGfM="
+      APP_KEY: "${APP_KEY:-base64:aOnFV5yH52DsuAgygSKFSw3bOFf7HktfEnQ+taHqGfM=}"
       APP_DEBUG: "${APP_DEBUG:-false}"
       APP_LOCALE: sl
       APP_URL: "http://localhost:8080"

@@ -21,11 +21,11 @@ class AdminUserController extends Controller
 
     public function update(Request $request, User $user): RedirectResponse
     {
+        abort_if($user->id === $request->user()->id, 403);
+
         $data = $request->validate([
             'role' => ['required', Rule::enum(Role::class)],
         ]);
-
-        abort_if($user->id === $request->user()->id, 403);
 
         $user->update(['role' => Role::from($data['role'])]);
 

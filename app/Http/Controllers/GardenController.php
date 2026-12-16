@@ -8,6 +8,7 @@ use App\Support\CareSchedule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class GardenController extends Controller
@@ -31,11 +32,14 @@ class GardenController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'plant_id' => ['nullable', 'exists:plants,id'],
+            'plant_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('plants', 'id')->where('published', true),
+            ],
             'nickname' => ['required', 'string', 'max:120'],
             'location' => ['required', 'in:notranjost,balkon,vrt'],
             'acquired_on' => ['nullable', 'date', 'before_or_equal:today'],
-            'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $gardenPlant = $request->user()->gardenPlants()->create($data);

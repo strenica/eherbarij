@@ -80,6 +80,47 @@ class AccountTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_omejitev_prijave_velja_tudi_ob_menjavi_glave(): void
+    {
+        User::factory()->create(['email' => 'ana@example.com', 'password' => 'geslo12345']);
+
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $this->withHeaders(['X-Forwarded-For' => '203.0.113.'.$attempt])
+                ->post('/prijava', ['email' => 'ana@example.com', 'password' => 'napacno'])
+                ->assertSessionHasErrors('email');
+        }
+
+        $this->withHeaders(['X-Forwarded-For' => '198.51.100.7'])
+            ->post('/prijava', ['email' => 'ana@example.com', 'password' => 'geslo12345'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_neveljaven_plant_id_je_napaka_in_ne_500(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post('/vrt', ['plant_id' => 'abc', 'nickname' => 'Test', 'location' => 'notranjost'])
+            ->assertSessionHasErrors('plant_id');
+
+        $this->actingAs($user)
+            ->post('/vrt', ['plant_id' => [1], 'nickname' => 'Test', 'location' => 'notranjost'])
+            ->assertSessionHasErrors('plant_id');
+    }
+
+    public function test_neobjavljene_rastline_ni_mogoce_dodati(): void
+    {
+        $user = User::factory()->create();
+        $plant = Plant::where('slug', 'tulipa')->firstOrFail();
+        $plant->update(['published' => false]);
+
+        $this->actingAs($user)
+            ->post('/vrt', ['plant_id' => $plant->id, 'nickname' => 'Test', 'location' => 'notranjost'])
+            ->assertSessionHasErrors('plant_id');
+    }
+
     public function test_dodajanje_rastline_ustvari_opomnike(): void
     {
         $user = User::factory()->create();

@@ -71,7 +71,7 @@
                         </div>
                         <div>
                             <label for="happened_on" class="block text-[13px] text-ink-soft">Kdaj</label>
-                            <input id="happened_on" name="happened_on" type="date" value="{{ old('happened_on', today()->toDateString()) }}" required
+                            <input id="happened_on" name="happened_on" type="date" value="{{ \App\Support\Old::text('happened_on', today()->toDateString()) }}" required
                                    class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">
                             @error('happened_on')
                                 <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
@@ -82,7 +82,7 @@
                     <div>
                         <label for="note" class="block text-[13px] text-ink-soft">Opomba (neobvezno)</label>
                         <textarea id="note" name="note" rows="2"
-                                  class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">{{ old('note') }}</textarea>
+                                  class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">{{ \App\Support\Old::text('note') }}</textarea>
                         @error('note')
                             <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
                         @enderror

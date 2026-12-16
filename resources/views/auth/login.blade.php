@@ -15,7 +15,7 @@
 
                 <div>
                     <label for="email" class="block text-[13px] text-ink-soft">E-pošta</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
+                    <input id="email" name="email" type="email" value="{{ \App\Support\Old::text('email') }}" required autofocus
                            autocomplete="username"
                            @error('email') aria-invalid="true" aria-describedby="napaka-email" @enderror
                            class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[17px] text-ink focus:border-gall focus:outline-none focus:ring-0">

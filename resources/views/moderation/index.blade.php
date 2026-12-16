@@ -39,7 +39,7 @@
                                     <label for="reason-{{ $contribution->id }}" class="block text-[13px] text-ink-soft">Obrazložitev zavrnitve</label>
                                     <input id="reason-{{ $contribution->id }}" name="reason" type="text" required
                                            class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0"
-                                           value="{{ old('reason') }}">
+                                           value="{{ \App\Support\Old::text('reason') }}">
                                     @error('reason')
                                         <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
                                     @enderror

@@ -53,17 +53,6 @@ class CareSchedule
 
             $due = self::nextDue($action, $gardenPlant->plant, $last ? Carbon::parse($last) : null);
 
-            $exists = Reminder::query()
-                ->where('garden_plant_id', $gardenPlant->id)
-                ->where('action', $action)
-                ->whereDate('due_on', $due->toDateString())
-                ->whereNull('completed_on')
-                ->exists();
-
-            if ($exists) {
-                continue;
-            }
-
             Reminder::create([
                 'garden_plant_id' => $gardenPlant->id,
                 'action' => $action,

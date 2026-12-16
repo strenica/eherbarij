@@ -21,13 +21,16 @@ class PlantController extends Controller
             ->orderBy('name_sl')
             ->get();
 
+        $total = Plant::query()->published()->count();
+
         if ($request->header('HX-Request')) {
-            return view('plants._results', compact('plants', 'filters'));
+            return view('plants._results', compact('plants', 'filters', 'total'));
         }
 
         return view('plants.index', [
             'plants' => $plants,
             'filters' => $filters,
+            'total' => $total,
             'types' => ['sobna', 'zelišče', 'vrtnina', 'grm', 'čebulnica'],
         ]);
     }

@@ -14,6 +14,17 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
+    /**
+     * E-pošta iz obrazca, brez velikih črk in presledkov; seznam ali drugo
+     * nebesedilo postane prazen niz, da se zahteva ne konča s 500.
+     */
+    private static function email(Request $request): string
+    {
+        $value = $request->input('email');
+
+        return is_string($value) ? Str::lower(trim($value)) : '';
+    }
+
     public function showLogin(): View
     {
         return view('auth.login');
@@ -21,31 +32,36 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
+        $request->merge(['email' => self::email($request)]);
 
         $data = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ]);
 
-        // Pet neuspelih poskusov na e-pošto in naslov IP v eni minuti.
-        $throttleKey = Str::lower($data['email']).'|'.$request->ip();
+        // Naslov IP poda lahko napadalec (X-Forwarded-For), zato štejemo tudi po sami e-pošti.
+        $emailKey = 'prijava:'.Str::lower($data['email']);
+        $ipKey = $emailKey.'|'.$request->ip();
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            throw ValidationException::withMessages([
-                'email' => 'Preveč poskusov. Poskusite znova čez '.RateLimiter::availableIn($throttleKey).' sekund.',
-            ]);
+        foreach ([$emailKey => 10, $ipKey => 5] as $key => $allowed) {
+            if (RateLimiter::tooManyAttempts($key, $allowed)) {
+                throw ValidationException::withMessages([
+                    'email' => 'Preveč poskusov. Poskusite znova čez '.RateLimiter::availableIn($key).' sekund.',
+                ]);
+            }
         }
 
         if (! Auth::attempt($data, $request->boolean('remember'))) {
-            RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($emailKey, 60);
+            RateLimiter::hit($ipKey, 60);
 
             throw ValidationException::withMessages([
                 'email' => 'E-pošta in geslo se ne ujemata.',
             ]);
         }
 
-        RateLimiter::clear($throttleKey);
+        RateLimiter::clear($emailKey);
+        RateLimiter::clear($ipKey);
 
         $request->session()->regenerate();
 
@@ -59,7 +75,7 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
-        $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
+        $request->merge(['email' => self::email($request)]);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],

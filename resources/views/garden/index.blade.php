@@ -57,7 +57,7 @@
 
             <div>
                 <label for="nickname" class="block text-[13px] text-ink-soft">Ime, po katerem jo kličeš</label>
-                <input id="nickname" name="nickname" type="text" value="{{ old('nickname') }}" required
+                <input id="nickname" name="nickname" type="text" value="{{ \App\Support\Old::text('nickname') }}" required
                        class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[17px] text-ink focus:border-gall focus:outline-none focus:ring-0">
                 @error('nickname')
                     <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>
@@ -79,7 +79,7 @@
                 </div>
                 <div>
                     <label for="acquired_on" class="block text-[13px] text-ink-soft">Od kdaj jo imaš</label>
-                    <input id="acquired_on" name="acquired_on" type="date" value="{{ old('acquired_on') }}"
+                    <input id="acquired_on" name="acquired_on" type="date" value="{{ \App\Support\Old::text('acquired_on') }}"
                            class="mt-1 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 text-[15px] text-ink focus:border-gall focus:outline-none focus:ring-0">
                     @error('acquired_on')
                         <p class="mt-1 text-[13px] text-oxblood">{{ $message }}</p>

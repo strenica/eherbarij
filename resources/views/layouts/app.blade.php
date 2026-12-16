@@ -12,6 +12,7 @@
     @vite(['resources/css/app.css'])
     {{ Vite::fonts() }}
     <script src="{{ asset('js/htmx.min.js') }}" defer></script>
+    <script src="{{ asset('js/bliznjica.js') }}" defer></script>
 </head>
 <body class="flex min-h-full flex-col">
     <a href="#vsebina" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
@@ -113,18 +114,5 @@
             <p class="mt-1">Podatki so povzeti iz virov, navedenih pri vsaki rastlini. Fotografije so s spletišča Wikimedia Commons, avtor in licenca sta zapisana pod sliko.</p>
         </div>
     </footer>
-    <script>
-        document.addEventListener('keydown', (event) => {
-            if (event.key !== '/' || event.metaKey || event.ctrlKey) return;
-
-            const field = document.getElementById('q');
-            const tag = document.activeElement?.tagName ?? '';
-
-            if (!field || /^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
-
-            event.preventDefault();
-            field.focus();
-        });
-    </script>
 </body>
 </html>

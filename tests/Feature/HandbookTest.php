@@ -61,6 +61,20 @@ class HandbookTest extends TestCase
             ->assertDontSee('Jagoda');
     }
 
+    public function test_iskanje_nicle_ni_prazno_iskanje(): void
+    {
+        $this->get('/?q=0')
+            ->assertOk()
+            ->assertSee('Ni rastline, ki bi ustrezala');
+    }
+
+    public function test_api_ne_postavlja_piskotkov(): void
+    {
+        $this->getJson('/api/rastline')
+            ->assertOk()
+            ->assertHeaderMissing('Set-Cookie');
+    }
+
     public function test_odstotek_je_navadna_crka_in_ne_nadomestni_znak(): void
     {
         $this->get('/?q=%25')
@@ -106,6 +120,15 @@ class HandbookTest extends TestCase
             ->assertSee('Pogoste bolezni')
             ->assertSee('Kew: Plants of the World Online')
             ->assertSee('Strupena za hišne ljubljenčke');
+    }
+
+    public function test_neobjavljena_rastlina_ni_v_stevilu_prirocnika(): void
+    {
+        Plant::where('slug', 'tulipa')->update(['published' => false]);
+
+        $this->get('/?q=xyzzy')
+            ->assertOk()
+            ->assertSee('V priročniku je 19 rastlin.');
     }
 
     public function test_neobjavljena_rastlina_ni_dostopna(): void
