@@ -49,6 +49,19 @@ class AccountTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_prijava_ni_obcutljiva_na_velike_crke(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'ana@example.com',
+            'password' => 'geslo12345',
+        ]);
+
+        $this->post('/prijava', ['email' => 'Ana@Example.com', 'password' => 'geslo12345'])
+            ->assertRedirect('/vrt');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_prijava_po_petih_poskusih_ustavi(): void
     {
         User::factory()->create(['email' => 'ana@example.com']);
