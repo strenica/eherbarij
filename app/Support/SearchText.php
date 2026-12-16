@@ -12,6 +12,14 @@ class SearchText
      */
     public static function normalize(?string $value): string
     {
-        return Str::lower(Str::ascii((string) $value));
+        return trim(Str::lower(Str::ascii((string) $value)));
+    }
+
+    /**
+     * Vzorec za LIKE, kjer % in _ ostaneta navadna znaka.
+     */
+    public static function pattern(string $term): string
+    {
+        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
     }
 }

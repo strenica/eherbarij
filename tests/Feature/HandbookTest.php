@@ -37,9 +37,12 @@ class HandbookTest extends TestCase
 
     public function test_iskanje_deluje_brez_sumnikov(): void
     {
-        $this->get('/?q=zelisce')
+        $this->get('/?q=rozmarin')
             ->assertOk()
-            ->assertSee('Bazilika')
+            ->assertSee('Rožmarin');
+
+        $this->get('/?q=Rožmarin')
+            ->assertOk()
             ->assertSee('Rožmarin');
     }
 
@@ -48,6 +51,35 @@ class HandbookTest extends TestCase
         $this->get('/?q=Solanum')
             ->assertOk()
             ->assertSee('Paradižnik');
+    }
+
+    public function test_iskanje_zadene_ime_in_ne_druzine(): void
+    {
+        $this->get('/?q=rosa')
+            ->assertOk()
+            ->assertSee('Vrtnica')
+            ->assertDontSee('Jagoda');
+    }
+
+    public function test_odstotek_je_navadna_crka_in_ne_nadomestni_znak(): void
+    {
+        $this->get('/?q=%25')
+            ->assertOk()
+            ->assertSee('Ni rastline, ki bi ustrezala');
+    }
+
+    public function test_podcrtaj_je_navadna_crka(): void
+    {
+        $this->get('/?q=_')
+            ->assertOk()
+            ->assertSee('Ni rastline, ki bi ustrezala');
+    }
+
+    public function test_smeski_ne_vrnejo_vsega(): void
+    {
+        $this->get('/?q=🌿')
+            ->assertOk()
+            ->assertSee('Ni rastline, ki bi ustrezala');
     }
 
     public function test_filter_po_svetlobi_in_notranjosti(): void

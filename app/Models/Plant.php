@@ -28,8 +28,6 @@ class Plant extends Model
             $plant->search_text = SearchText::normalize(implode(' ', array_filter([
                 $plant->name_sl,
                 $plant->name_lat,
-                $plant->family,
-                $plant->type,
             ])));
         });
     }
@@ -109,7 +107,16 @@ class Plant extends Model
     {
         return $query
             ->when($filters['q'] ?? null, function (Builder $query, string $term) {
-                $query->where('search_text', 'like', '%'.SearchText::normalize($term).'%');
+                $term = SearchText::normalize($term);
+
+                if ($term === '') {
+                    // Iskani niz so sama ločila ali smeški, zato ne ustreza nobena rastlina.
+                    $query->whereRaw('1 = 0');
+
+                    return;
+                }
+
+                $query->whereRaw("search_text LIKE ? ESCAPE '\\'", [SearchText::pattern($term)]);
             })
             ->when($filters['light'] ?? null, fn (Builder $query, string $value) => $query->where('light', $value))
             ->when($filters['water'] ?? null, fn (Builder $query, string $value) => $query->where('water', $value))
