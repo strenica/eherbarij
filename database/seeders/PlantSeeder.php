@@ -46,39 +46,40 @@ class PlantSeeder extends Seeder
         foreach ($plants as $plant) {
             $photo = $photos[$plant['name_lat']] ?? [];
 
-            $model = Plant::updateOrCreate(
-                ['slug' => $plant['slug']],
-                [
-                    'category_id' => $categories[$plant['type']]->id,
-                    'name_sl' => $plant['name_sl'],
-                    'name_lat' => $plant['name_lat'],
-                    'family' => $plant['family'],
-                    'type' => $plant['type'],
-                    'indoor' => $plant['indoor'],
-                    'light' => $plant['light'],
-                    'water' => $plant['water'],
-                    'difficulty' => $plant['difficulty'],
-                    'soil' => $plant['soil'],
-                    'temp_min' => $plant['temp_min'],
-                    'temp_max' => $plant['temp_max'],
-                    'humidity' => $plant['humidity'],
-                    'size' => $plant['size'],
-                    'sowing' => $plant['sowing'],
-                    'flowering' => $plant['flowering'],
-                    'harvest' => $plant['harvest'],
-                    'care' => $plant['care'],
-                    'diseases' => $plant['diseases'],
-                    'problems' => $plant['problems'],
-                    'pets' => $plant['pets'],
-                    'pets_toxic' => ! str_starts_with($plant['pets'], 'ni strupena'),
-                    'cover_image' => $photo['file'] ?? null,
-                    'image_license' => $photo['license'] ?? null,
-                    'image_author' => $photo['artist'] ?? null,
-                    'image_source_url' => $photo['page'] ?? null,
-                    'published' => true,
-                    'published_at' => now(),
-                ],
-            );
+            $model = Plant::firstOrNew(['slug' => $plant['slug']]);
+
+            $model->fill([
+                'category_id' => $categories[$plant['type']]->id,
+                'name_sl' => $plant['name_sl'],
+                'name_lat' => $plant['name_lat'],
+                'family' => $plant['family'],
+                'type' => $plant['type'],
+                'indoor' => $plant['indoor'],
+                'light' => $plant['light'],
+                'water' => $plant['water'],
+                'difficulty' => $plant['difficulty'],
+                'soil' => $plant['soil'],
+                'temp_min' => $plant['temp_min'],
+                'temp_max' => $plant['temp_max'],
+                'humidity' => $plant['humidity'],
+                'size' => $plant['size'],
+                'sowing' => $plant['sowing'],
+                'flowering' => $plant['flowering'],
+                'harvest' => $plant['harvest'],
+                'care' => $plant['care'],
+                'diseases' => $plant['diseases'],
+                'problems' => $plant['problems'],
+                'pets' => $plant['pets'],
+                'pets_toxic' => ! str_starts_with($plant['pets'], 'ni strupena'),
+                'cover_image' => $photo['file'] ?? null,
+                'image_license' => $photo['license'] ?? null,
+                'image_author' => $photo['artist'] ?? null,
+                'image_source_url' => $photo['page'] ?? null,
+                'published' => true,
+            ]);
+
+            $model->published_at ??= now();
+            $model->save();
 
             $model->sources()->delete();
 

@@ -3,7 +3,7 @@
     "slug": "monstera-deliciosa",
     "name_sl": "Monstera",
     "name_lat": "Monstera deliciosa",
-    "family": "kobilice (Araceae)",
+    "family": "kačnikovke (Araceae)",
     "type": "sobna",
     "indoor": true,
     "light": "polsenca",
@@ -84,7 +84,7 @@
     "slug": "epipremnum-aureum",
     "name_sl": "Pota",
     "name_lat": "Epipremnum aureum",
-    "family": "kobilice (Araceae)",
+    "family": "kačnikovke (Araceae)",
     "type": "sobna",
     "indoor": true,
     "light": "polsenca",
@@ -628,7 +628,10 @@
     "humidity": "srednja (50–60 %)",
     "size": "15–30 cm, širjenje s pritlikami",
     "difficulty": "lahka",
-    "sowing": [],
+    "sowing": [
+      8,
+      9
+    ],
     "flowering": [
       4,
       5
@@ -656,7 +659,7 @@
     "indoor": false,
     "light": "sonce",
     "water": "srednje",
-    "soil": "globotna, rodovitna ilovnata zemlja z dobrim odtokom",
+    "soil": "globoka, rodovitna ilovnata zemlja z dobrim odtokom",
     "temp_min": -20,
     "temp_max": 30,
     "humidity": "srednja (50–60 %)",
@@ -696,7 +699,10 @@
     "humidity": "srednja (40–60 %)",
     "size": "20–60 cm",
     "difficulty": "lahka",
-    "sowing": [],
+    "sowing": [
+      10,
+      11
+    ],
     "flowering": [
       3,
       4,

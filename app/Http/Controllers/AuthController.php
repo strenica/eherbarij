@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -24,11 +26,24 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        // Pet neuspelih poskusov na e-pošto in naslov IP v eni minuti.
+        $throttleKey = Str::lower($data['email']).'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            throw ValidationException::withMessages([
+                'email' => 'Preveč poskusov. Poskusite znova čez '.RateLimiter::availableIn($throttleKey).' sekund.',
+            ]);
+        }
+
         if (! Auth::attempt($data, $request->boolean('remember'))) {
+            RateLimiter::hit($throttleKey, 60);
+
             throw ValidationException::withMessages([
                 'email' => 'E-pošta in geslo se ne ujemata.',
             ]);
         }
+
+        RateLimiter::clear($throttleKey);
 
         $request->session()->regenerate();
 

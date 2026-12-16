@@ -49,6 +49,24 @@ class AccountTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_prijava_po_petih_poskusih_ustavi(): void
+    {
+        User::factory()->create(['email' => 'ana@example.com']);
+        $payload = ['email' => 'ana@example.com', 'password' => 'napacno'];
+
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->post('/prijava', $payload)->assertSessionHasErrors('email');
+        }
+
+        $this->post('/prijava', $payload)->assertSessionHasErrors('email');
+
+        $this->assertStringContainsString(
+            'Preveč poskusov',
+            session('errors')->first('email'),
+        );
+        $this->assertGuest();
+    }
+
     public function test_dodajanje_rastline_ustvari_opomnike(): void
     {
         $user = User::factory()->create();
