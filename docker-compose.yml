@@ -3,6 +3,7 @@ name: herbarij
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: herbarij
       POSTGRES_USER: herbarij
@@ -19,6 +20,7 @@ services:
     build:
       context: .
       target: app
+    restart: unless-stopped
     environment:
       APP_NAME: Herbarij
       APP_ENV: "${APP_ENV:-production}"
@@ -45,6 +47,7 @@ services:
     build:
       context: .
       target: web
+    restart: unless-stopped
     ports:
       - "${WEB_PORT:-8080}:80"
     depends_on:
